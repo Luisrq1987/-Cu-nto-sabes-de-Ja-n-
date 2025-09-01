@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📬 Sobres de Jaén — 50 preguntas</title>
+  <style>
+    :root{
+      --bg:#f7fafc;--primary:#146356;--accent:#2ab673;--gold:#ffcc66;--gold-dark:#cc9933;--ink:#0f172a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+      color:var(--ink);
+      background:#ffffff;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%232ab673' stroke-width='2' stroke-opacity='0.25'%3E%3Cpath d='M20 30c12 6 22 6 34 0-8 14-8 26 0 40-12-6-22-6-34 0 8-14 8-26 0-40z'/%3E%3Cpath d='M90 80c14 7 26 7 40 0-9 16-9 29 0 45-14-7-26-7-40 0 9-16 9-29 0-45z'/%3E%3Cpath d='M40 110c10 5 18 5 28 0-7 12-7 22 0 34-10-5-18-5-28 0 7-12 7-22 0-34z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:220px 220px;
+      background-attachment:fixed;
+    }
+    header{padding:24px 16px;text-align:center;position:sticky;top:0;background:#ffffffdd;backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid #e5e7eb;z-index:10}
+    h1{margin:6px 0 4px;font-size:clamp(20px,2.5vw,32px);color:var(--primary)}
+    .sub{color:#334155}
+    .bar{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap}
+    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--accent);color:white;box-shadow:0 6px 14px rgba(42,182,115,.25);transition:transform .08s ease}
+    .btn:active{transform:translateY(1px)}
+
+    main{padding:20px;max-width:1100px;margin:0 auto;position:relative;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;z-index:2;position:relative}
+
+    .card{position:relative;height:88px;border-radius:12px;background:var(--gold);border:2px solid var(--gold-dark);display:flex;align-items:center;justify-content:center;font-weight:800;color:#6b3d00;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 6px 0 #b8862b}
+    .card:hover{transform:translateY(-2px);box-shadow:0 10px 0 #b8862b,0 18px 30px rgba(0,0,0,.08)}
+    .card:active{transform:translateY(1px);box-shadow:0 4px 0 #b8862b}
+    .seal{position:absolute;right:8px;bottom:8px;background:#fff3;backdrop-filter:blur(2px);padding:4px 6px;border-radius:999px;font-size:12px}
+    .seal::after{content:" 🫒"}
+
+    .modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+    .modal.show{display:flex}
+    .panel{width:min(760px,100%);background:white;border-radius:16px;border:1px solid #e2e8f0;box-shadow:0 20px 60px rgba(2,6,23,.25);overflow:hidden}
+    .panel header{position:unset;background:unset;border:0;padding:16px;border-bottom:1px solid #eef2f7}
+    .qwrap{padding:18px}
+    .q{font-size:clamp(18px,2vw,22px);font-weight:800;color:#0b3b33;margin:0 0 10px}
+    .opts{display:grid;gap:10px}
+    .opt{display:flex;gap:10px;align-items:center;border:2px solid #d1fae5;background:#f0fdf4;border-radius:12px;padding:12px;cursor:pointer;font-weight:700}
+    .opt:hover{border-color:#86efac}
+    .opt input{accent-color:#16a34a;width:18px;height:18px}
+    .meta{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;color:#64748b}
+    .actions{display:flex;gap:10px;justify-content:flex-end;padding:14px;border-top:1px solid #eef2f7;background:#fafafa}
+
+    .score{display:flex;gap:8px;align-items:center}
+    .score .box{background:#ecfeff;border:1px solid #a5f3fc;padding:8px 10px;border-radius:12px;font-weight:800;color:#0369a1}
+
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;padding:10px 14px;background:#111827;color:white;border-radius:999px;display:none}
+    .toast.show{display:block}
+
+    .olive-garland{position:relative;height:40px;overflow:hidden}
+    .olive-garland::before,.olive-garland::after{content:"";position:absolute;width:140%;height:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='40' viewBox='0 0 240 40'%3E%3Cpath d='M0 20 Q 40 0 80 20 T 160 20 T 240 20' fill='none' stroke='%23146356' stroke-width='2' stroke-opacity='0.2'/%3E%3Cg fill='%232ab673' fill-opacity='0.4'%3E%3Cellipse cx='20' cy='18' rx='6' ry='3'/%3E%3Cellipse cx='60' cy='22' rx='6' ry='3'/%3E%3Cellipse cx='100' cy='16' rx='6' ry='3'/%3E%3Cellipse cx='140' cy='24' rx='6' ry='3'/%3E%3Cellipse cx='180' cy='18' rx='6' ry='3'/%3E%3Cellipse cx='220' cy='22' rx='6' ry='3'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;top:0;left:-20%}
+    .olive-garland::after{top:auto;bottom:0;transform:rotate(180deg)}
+      /* Fondo con patrón de hojas de olivo (SVG inline) */
+    body{background:#ffffff; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%232ab673' stroke-width='2' stroke-opacity='0.2'%3E%3Cpath d='M20 30c12 6 22 6 34 0-8 14-8 26 0 40-12-6-22-6-34 0 8-14 8-26 0-40z'/%3E%3Cpath d='M90 80c14 7 26 7 40 0-9 16-9 29 0 45-14-7-26-7-40 0 9-16 9-29 0-45z'/%3E%3Cpath d='M40 110c10 5 18 5 28 0-7 12-7 22 0 34-10-5-18-5-28 0 7-12 7-22 0-34z'/%3E%3C/g%3E%3C/svg%3E"); background-size:220px 220px; background-attachment:fixed}
+    /* Guirnalda decorativa */
+    .olive-garland{position:relative;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+    .olive-garland::before,.olive-garland::after{content:"";position:absolute;width:140%;height:52px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='52' viewBox='0 0 240 52'%3E%3Cpath d='M0 26 Q 40 0 80 26 T 160 26 T 240 26' fill='none' stroke='%23146356' stroke-width='2' stroke-opacity='0.18'/%3E%3Cg fill='%232ab673' fill-opacity='0.4'%3E%3Cellipse cx='20' cy='22' rx='6' ry='3'/%3E%3Cellipse cx='36' cy='30' rx='6' ry='3'/%3E%3Cellipse cx='60' cy='18' rx='6' ry='3'/%3E%3Cellipse cx='92' cy='28' rx='6' ry='3'/%3E%3Cellipse cx='122' cy='20' rx='6' ry='3'/%3E%3Cellipse cx='156' cy='30' rx='6' ry='3'/%3E%3Cellipse cx='186' cy='18' rx='6' ry='3'/%3E%3Cellipse cx='216' cy='26' rx='6' ry='3'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;top:0;left:-20%}
+    .olive-garland::after{top:auto;bottom:0;transform:rotate(180deg)}
+    /* Confeti */
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+  <header>
+    <h1>¿Cuánto sabes de Jaén?</h1>
+    <div class="sub">Abre un sobre para responder. Todo está basado en la guía de la provincia de Jaén.</div>
+    <div class="bar">
+      <div class="score">
+        <span class="box">✅ Aciertos: <b id="hits">0</b></span>
+        <span class="box">📦 Abiertos: <b id="opened">0</b>/<b id="total">0</b></span>
+        <span class="box">⭐ Racha: <b id="streak">0</b></span>
+      </div>
+      <button class="btn" id="resetBtn">Reiniciar</button>
+      <button class="btn" id="shuffleBtn">Barajar sobres</button>
+    </div>
+    <div class="olive-garland" aria-hidden="true"></div>
+  </header>
+  <div class="olive-garland" aria-hidden="true"></div>
+
+  <main>
+    <div id="grid" class="grid" aria-live="polite" aria-label="Listado de sobres interactivos"></div>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+    <div class="panel">
+      <header>
+        <div class="score"><span class="box">Sobre <b id="qid">—</b></span><span class="box">Tema: <b id="qtopic">—</b></span></div>
+      </header>
+      <div class="qwrap">
+        <p id="qTitle" class="q"></p>
+        <div id="opts" class="opts"></div>
+        <div class="meta">
+          <small id="sourceHint">ℹ️ Fuente: Guía de la provincia (Diputación de Jaén)</small>
+          <small id="feedback"></small>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="checkBtn">Comprobar</button>
+        <button class="btn" id="closeBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QUESTIONS = [
+      {topic:"Catedral", q:"¿Quién proyectó la Catedral renacentista de Jaén?", options:["Antonio Gaudí","Andrés de Vandelvira","Juan de Herrera"], answer:1},
+      {topic:"Patrimonio", q:"¿Qué dos ciudades jiennenses son Patrimonio de la Humanidad?", options:["Jaén y Linares","Úbeda y Baeza","Martos y Alcalá la Real"], answer:1},
+      {topic:"Historia", q:"¿Qué batalla clave de 1212 se libró al norte de la provincia?", options:["Bailén","Navas de Tolosa","Lepanto"], answer:1},
+      {topic:"Naturaleza", q:"¿En qué parque natural nace el Guadalquivir?", options:["Sierra Nevada","Cazorla, Segura y Las Villas","Despeñaperros"], answer:1},
+      {topic:"Gastronomía", q:"Producto símbolo económico y cultural de Jaén:", options:["Vino de jerez","Aceite de oliva virgen extra","Queso manchego"], answer:1},
+      {topic:"Castillos", q:"El castillo que corona la capital se llama…", options:["Santa Catalina","Baños de la Encina","La Mota"], answer:0},
+      {topic:"Rutas", q:"El museo de la Batalla de las Navas de Tolosa está en…", options:["Jaén capital","Santa Elena","Alcaudete"], answer:1},
+      {topic:"Íberos", q:"La ciudad íbero-romana de gran relevancia cercana a Linares es…", options:["Obulco","Cástulo","Tucci"], answer:1},
+      {topic:"Baños", q:"Los Baños Árabes mejor conservados (Palacio de Villardompardo) están en…", options:["Bailén","Jaén capital","Andújar"], answer:1},
+      {topic:"Baeza", q:"Antonio Machado fue profesor en Baeza entre…", options:["1912-1919","1936-1939","1901-1907"], answer:0},
+      {topic:"Úbeda", q:"El Renacimiento ubetense destaca por…", options:["Arquitectura privada y poder civil","Estilo mudéjar","Arquitectura industrial"], answer:0},
+      {topic:"Baeza", q:"El palacio de Jabalquinto es de estilo…", options:["Gótico isabelino","Barroco churrigueresco","Neoclásico"], answer:0},
+      {topic:"Baeza", q:"La iglesia de la Santa Cruz en Baeza es un raro ejemplo andaluz de…", options:["Románico tardío","Modernismo","Neogótico"], answer:0},
+      {topic:"Parques", q:"Despeñaperros es…", options:["Una playa","Un desfiladero y parque natural","Un embalse"], answer:1},
+      {topic:"Fauna", q:"Parque conocido por el lince ibérico en Jaén:", options:["Sierra de Andújar","Sierra Mágina","Sierra Nevada"], answer:0},
+      {topic:"Cazorla", q:"Cima famosa para parapente frente a Segura de la Sierra:", options:["El Yelmo","El Veleta","La Sagra"], answer:0},
+      {topic:"Mágina", q:"La cumbre más alta de la provincia es…", options:["Mágina (2.167 m)","Almadén (2.500 m)","Santa Catalina (1.100 m)"], answer:0},
+      {topic:"Gastro", q:"Variedad de aceituna predominante en Jaén:", options:["Arbequina","Picual","Hojiblanca"], answer:1},
+      {topic:"Gastro", q:"Variedad ‘royal’ se elabora sobre todo en…", options:["Cazorla","Linares","Bailén"], answer:0},
+      {topic:"Gastro", q:"Plato frío típico con hortalizas muy picadas:", options:["Pipirrana","Salmorejo","Porra antequerana"], answer:0},
+      {topic:"Gastro", q:"Pescado a la manera jiennense:", options:["Bacalao a la baezana","Atún encebollado","Sardinas al espeto"], answer:0},
+      {topic:"Gastro", q:"Ave de caza en escabeche famosa en La Carolina:", options:["Codorniz","Perdiz","Faisán"], answer:1},
+      {topic:"Dulces", q:"Dulce típico de Baeza:", options:["Piononos","Virolos","Polvorones"], answer:1},
+      {topic:"Fiestas", q:"La gran romería de primavera en Andújar es la de…", options:["Virgen de la Cabeza","Rocío","Cabeza de San Juan"], answer:0},
+      {topic:"Festivales", q:"Festival musical en Cazorla cada julio:", options:["Festival del Aire","Festival Internacional de Blues","Etnosur"], answer:1},
+      {topic:"Festivales", q:"Encuentro Etnosur se celebra en…", options:["Alcalá la Real","Úbeda","Jaén capital"], answer:0},
+      {topic:"Vías", q:"La Vía Verde que une Jaén, Martos y Alcaudete se llama…", options:["Del Aceite","De la Plata","Del Olivo"], answer:0},
+      {topic:"Artesanía", q:"La alfarería es célebre especialmente en…", options:["Úbeda","Bailén","Porcuna"], answer:0},
+      {topic:"Artesanía", q:"La talla en madera de olivo destaca en pueblos de…", options:["El Condado","La Loma","La Campiña"], answer:0},
+      {topic:"Museos", q:"El Museo con la mayor colección de arte íbero de España está en…", options:["Museo de Jaén","Museo de Linares","Museo de Úbeda"], answer:0},
+      {topic:"Íberos", q:"La necrópolis de Cerrillo Blanco se sitúa en…", options:["Porcuna","Huelma","Castellar"], answer:0},
+      {topic:"Íberos", q:"El santuario con exvotos en Despeñaperros está en…", options:["Collado de los Jardines","Puente Tablas","Toya"], answer:0},
+      {topic:"Íberos", q:"La cámara sepulcral mejor conservada (s. IV a.C.) se halla en…", options:["Toya (Peal de Becerro)","Ibros","Vilches"], answer:0},
+      {topic:"Ruta Castillos", q:"El castillo calatravo muy restaurado con centro interpretativo está en…", options:["Alcaudete","Lopera","Arjonilla"], answer:0},
+      {topic:"Ruta Castillos", q:"La fortaleza de La Mota preside…", options:["Alcalá la Real","Martos","Baeza"], answer:0},
+      {topic:"Ruta Castillos", q:"Castillo milenario junto a embalse y pueblo encaramado:", options:["Baños de la Encina","Canena","Torres"], answer:0},
+      {topic:"Capital", q:"La calle comercial conocida como ‘la Carrera’ es…", options:["Bernabé Soriano","Maestra","San Pablo"], answer:0},
+      {topic:"Capital", q:"El Palacio de Villardompardo alberga…", options:["Baños Árabes y museos","Parador","Ayuntamiento"], answer:0},
+      {topic:"Capital", q:"En la plaza de las Batallas hay esculturas que conmemoran…", options:["Descubrimiento de América","Navas de Tolosa y Bailén","Guerra Civil"], answer:1},
+      {topic:"Linares", q:"En Linares murió en 1947 el torero…", options:["Joselito","Manolete","El Cordobés"], answer:1},
+      {topic:"Linares", q:"El guitarrista universal homenajeado con museo/casa es…", options:["Paco de Lucía","Andrés Segovia","Manolo Sanlúcar"], answer:1},
+      {topic:"La Carolina", q:"Capital de las Nuevas Poblaciones fundada en 1767:", options:["La Carolina","Guarromán","Santa Elena"], answer:0},
+      {topic:"El Condado", q:"Municipio puerta de entrada a El Condado:", options:["Vilches","Navas de San Juan","Castellar"], answer:0},
+      {topic:"El Condado", q:"Pueblo situado en una alta muela rocosa con miradores:", options:["Chiclana de Segura","Arquillos","Sorihuela del Guadalimar"], answer:0},
+      {topic:"Salud", q:"Baños y aguas con cualidades minero‑medicinales en Jaén se relacionan con…", options:["Tradición romana y andalusí","Edad del Bronce","Época visigoda"], answer:0},
+      {topic:"Museos", q:"El Museo Rafael Zabaleta está en…", options:["Quesada","Baeza","Pozo Alcón"], answer:0},
+      {topic:"Úbeda", q:"La plaza Vázquez de Molina está asociada a…", options:["Conjunto renacentista principal","Barrio judío","Mercado central"], answer:0},
+      {topic:"Mágina", q:"Carretera panorámica norte entre Torres y Albanchez atraviesa el…", options:["Puerto de Torres","Puerto de Despeñaperros","Puerto de las Palomas"], answer:0},
+      {topic:"Reservas", q:"Las reservas naturales Laguna Honda y del Chinche están en…", options:["Alcaudete","Sabiote","Porcuna"], answer:0}
+    ];
+
+    const grid = document.getElementById('grid');
+    function renderGrid(){
+      grid.innerHTML = '';
+      for(let i=0;i<QUESTIONS.length;i++){
+        const el = document.createElement('button');
+        el.className = 'card';
+        el.setAttribute('aria-label',`Abrir sobre ${i+1}`);
+        el.innerHTML = `<span>Sobre ${i+1}</span><span class="seal">✉️</span>`;
+        el.addEventListener('click',()=>openQuestion(i));
+        grid.appendChild(el);
+      }
+    }
+
+    const modal=document.getElementById('modal');
+    const qTitle=document.getElementById('qTitle');
+    const qtopic=document.getElementById('qtopic');
+    const qid=document.getElementById('qid');
+    const opts=document.getElementById('opts');
+    const feedback=document.getElementById('feedback');
+    const checkBtn=document.getElementById('checkBtn');
+    const closeBtn=document.getElementById('closeBtn');
+
+    let currentIndex=-1;let selected=null;let opened=new Set();let hits=0;let streak=0;
+
+    function openQuestion(i){
+      const Q=QUESTIONS[i];
+      currentIndex=i;selected=null;feedback.textContent='';
+      qTitle.textContent=Q.q;qtopic.textContent=Q.topic;qid.textContent=(i+1);
+      opts.innerHTML='';
+      Q.options.forEach((text,idx)=>{
+        const label=document.createElement('label');
+        label.className='opt';
+        const input=document.createElement('input');
+        input.type='radio';input.name='opt';input.value=idx;
+        input.addEventListener('change',()=>selected=idx);
+        const span=document.createElement('span');span.textContent=text;
+        label.appendChild(input);label.appendChild(span);
+        opts.appendChild(label);
+      });
+      modal.classList.add('show');
+    }
+
+    function setToast(msg){
+      const t=document.getElementById('toast');
+      t.textContent=msg;t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'),1500);
+    }
+
+    function playCorrect(){
+      try{
+        const ac=new (window.AudioContext||window.webkitAudioContext)();
+        const o=ac.createOscillator();
+        const g=ac.createGain();
+        o.type='triangle';
+        o.frequency.setValueAtTime(660,ac.currentTime);
+        o.frequency.exponentialRampToValueAtTime(990,ac.currentTime+0.18);
+        g.gain.setValueAtTime(0.0001,ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.22,ac.currentTime+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.30);
+        o.connect(g).connect(ac.destination);
+        o.start();o.stop(ac.currentTime+0.32);
+      }catch(e){}
+    }
+
+    checkBtn.addEventListener('click',()=>{
+      if(currentIndex<0) return;
+      if(selected===null){setToast('Elige una opción.');return}
+      const Q=QUESTIONS[currentIndex];
+      if(+selected===Q.answer){
+        hits++;streak++;opened.add(currentIndex);updateHud();
+        playCorrect();
+        feedback.textContent='✅ ¡Correcto!';
+      }else{
+        streak=0;updateHud();
+        feedback.textContent='❌ Incorrecto. Prueba otra vez.';
+      }
+    });
+
+    function updateHud(){
+      document.getElementById('hits').textContent=hits;
+      document.getElementById('opened').textContent=opened.size;
+      const totalEl = document.getElementById('total'); if(totalEl) totalEl.textContent = QUESTIONS.length;
+      document.getElementById('streak').textContent=streak;
+    }
+
+    closeBtn.addEventListener('click',()=>{modal.classList.remove('show')});
+
+    document.getElementById('resetBtn').addEventListener('click',()=>{hits=0;streak=0;opened.clear();updateHud();setToast('Panel reiniciado')});
+    document.getElementById('shuffleBtn').addEventListener('click',()=>{QUESTIONS.sort(()=>Math.random()-.5);renderGrid();setToast('Sobres barajados')});
+
+    // Confeti simple
+    const c=document.getElementById('confetti');
+    const ctx=c.getContext('2d');
+    function resize(){c.width=innerWidth;c.height=innerHeight}
+    addEventListener('resize',resize);resize();
+    function celebrate(){
+      const pieces=[...Array(90)].map(()=>({x:Math.random()*c.width,y:-10,vy:2+Math.random()*3,rx:Math.random()*6}));
+      let f=0; (function tick(){
+        ctx.clearRect(0,0,c.width,c.height);
+        pieces.forEach(p=>{p.y+=p.vy;p.rx+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rx);ctx.fillRect(-4,-4,8,8);ctx.restore();});
+        if((f++)<60) requestAnimationFrame(tick); else ctx.clearRect(0,0,c.width,c.height);
+      })();
+    }
+
+    renderGrid();updateHud();
+  </script>
+</body>
+</html>
